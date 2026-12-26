@@ -1,0 +1,359 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Murilo Mattioli, Frontend Engineer</title><meta name="description" content="Construo Design Systems, bibliotecas de componentes e aplicações web."><link rel="icon" href="data:,">
+<script>{let s;try{s=localStorage.getItem('theme')}catch{}document.documentElement.dataset.theme=new URLSearchParams(location.search).get('t')||s||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}</script>
+<style>@font-face{font-family:Sofia;src:url(fonts/sofia.woff2);font-weight:1 1000}
+*,::before,::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0}
+#stage :is(h1,h2,h3,p,dl,dd,fieldset){margin:0}:where(#stage) button{font:inherit;color:inherit;cursor:pointer}
+#stage ul{margin:0;padding-left:1.1em}#stage :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#stage :is(h2,h3){text-wrap:balance}#stage :is(p,li){text-wrap:pretty}#stage a{text-underline-offset:.2em}
+.lang{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:.2em}
+
+/* 1 Linha */
+.l-edu{--c:var(--ink)}.l-ui{--c:#e5358b}.l-react{--c:#14a3c7}.l-ds{--c:#e2231a}.l-ts{--c:#2350c4}.l-next{--c:#7a3aa3}.l-test{--c:#16924f}.l-web{--c:#f2a100}
+.v-line{background:var(--bg);color:var(--ink);font:19px/1.42 Sofia,system-ui,sans-serif}
+.v-line .btn{background:var(--ink);color:var(--on);text-decoration:none;padding:9px 16px;border-radius:6px;font-weight:700}
+.v-line .t{fill:none;stroke:var(--c);stroke-width:16;transition:opacity 200ms ease-out}.v-line .dim{opacity:.13}
+.v-line .cap rect{fill:var(--paper);stroke:var(--ink);stroke-width:7}.v-line .cap circle{fill:var(--c)}.v-line .cap,.v-line article{transition:opacity 200ms ease-out}.v-line article.dim{opacity:.3}
+.v-line h1{font-weight:900;letter-spacing:-.035em;line-height:.84}
+.v-line .next{background:var(--ink);color:var(--on);font-weight:800;text-decoration:none;border-radius:8px}
+.v-line h3{font-size:44px;line-height:1;font-weight:850;letter-spacing:-.02em}
+.v-line .role{display:flex;gap:4px 14px;flex-wrap:wrap}.v-line .role time{color:var(--mut)}.v-line .when{margin:10px 0 12px}
+.v-line article ul{margin-top:10px!important}.v-line article li{margin-bottom:3px}
+.v-line .legend>div{display:flex;gap:4px}.v-line .legend [data-line]{display:flex;align-items:center;gap:8px;border:0;background:none;border-radius:6px;padding:8px 10px;font-weight:650;white-space:nowrap}
+.v-line .legend i{width:22px;height:9px;background:var(--c)}.v-line .legend [aria-pressed=true]{background:var(--ink);color:var(--on)}
+.v-line .go{border:0;background:var(--paper);color:var(--ink);font-weight:750;border-radius:8px;padding:12px 18px}
+@media(hover:hover){.v-line .legend [data-line]:not([aria-pressed=true]):hover{background:var(--hov)}.v-line .go:hover{background:var(--ink);color:var(--on)}}
+@media (min-width:1261px) and (min-height:600px){
+.v-line .view{position:sticky;top:0;height:100vh;overflow:hidden}.v-line .vtracks{display:none}
+.v-line .legend{position:absolute;z-index:2;left:22px;right:32px;bottom:18px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}.v-line .legend>*{pointer-events:auto}.v-line .go{white-space:nowrap}
+.v-line .world{position:absolute;left:0;top:0;width:11680px;height:900px;transform-origin:0 0;will-change:transform}.v-line .tracks{position:absolute;inset:0}
+.v-line .hero{position:absolute;left:136px;top:112px}.v-line h1{font-size:232px;margin-left:-10px!important}.v-line .hero p{font-size:27px;line-height:1.25;margin-top:26px!important;max-width:760px}
+.v-line .next{position:absolute;left:192px;top:700px;transform:translateY(-50%);font-size:34px;line-height:1;padding:24px 28px;white-space:nowrap}
+.v-line article{position:absolute;left:calc(var(--x) - 19px);width:var(--w)}.v-line .below{top:calc(var(--y) + 42px)}.v-line .above{bottom:calc(900px - var(--y) + 42px)}}
+@media (min-width:1261px) and (min-height:600px) and (max-width:1579px){.v-line .legend{left:14px}.v-line .legend [data-line]{font-size:16px;padding:9px 7px;gap:6px}.v-line .legend i{width:15px}}
+.v-line .more{position:relative;background:var(--paper);padding:110px max(32px,calc(50vw - 640px))}
+.v-line .about{font-size:clamp(23px,2.5vw,34px);line-height:1.28;font-weight:550;max-width:36em}
+.v-line footer{background:var(--foot);color:#fff;padding:0 max(32px,calc(50vw - 640px)) 130px;position:relative}.v-line .rails{margin:0 calc(-1*max(32px,calc(50vw - 640px)));padding:44px 0 60px;display:grid;gap:7px}.v-line .rails i{height:16px;background:var(--c)}
+.v-line footer h2{font-size:clamp(54px,10.4vw,168px);line-height:.86;font-weight:900;letter-spacing:-.04em;margin-bottom:36px!important}.v-line footer a{color:#fff}.v-line footer .big{font-size:clamp(22px,3vw,38px);font-weight:700}.v-line .ends{display:flex;flex-wrap:wrap;gap:14px 48px;justify-content:space-between;margin-top:44px;font-size:19px}.v-line .ends p{display:flex;flex-wrap:wrap;gap:8px 26px}.v-line .ends a{font-weight:700}
+@media not all and (min-width:1261px) and (min-height:600px){.v-line{font-size:18px}.v-line .view{position:relative;padding-top:60px}
+.v-line .legend{position:sticky;top:60px;z-index:3;background:var(--bg);overflow-x:auto;padding:6px 12px;scrollbar-width:none}.v-line .view{display:flex;flex-direction:column}.v-line .legend{order:1}.v-line .world{order:2}.v-line .go,.v-line .tracks{display:none}
+.v-line .legend button{min-height:44px}
+.v-line .hero{padding:22px 20px 34px}.v-line h1{font-size:min(23.5vw,190px)}.v-line .hero p{margin-top:20px!important;font-size:20px}
+.v-line .vtracks{position:absolute;left:0;top:0;pointer-events:none}.v-line .t{stroke-width:6.2}.v-line .cap rect{stroke-width:4}
+.v-line .next{display:block;max-width:420px;margin:0 20px 54px 96px;padding:18px;font-size:25px;line-height:1.05}.v-line article{padding:0 20px 58px 96px;max-width:800px}.v-line h3{font-size:34px}
+.v-line .more{padding:70px 20px}.v-line footer a{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){#stage *{transition:none!important}}
+#stage .next{text-wrap:balance}
+@media (min-width:1261px) and (min-height:600px){.v-line article{font-size:var(--fs,19px)}}
+@media (min-width:1261px) and (min-height:600px) and (max-height:760px){.v-line .go{padding:7px 14px!important}.v-line article{width:calc(var(--w)*1.08)}.v-line article ul{margin-top:6px!important}.v-line article li{margin-bottom:0;line-height:1.36}.v-line .legend{bottom:5px}.v-line .legend [data-line]{padding-block:6px}.v-line .go{padding:9px 15px;font-size:17px}}
+:root{color-scheme:light;--bg:#e8eef3;--paper:#fff;--ink:#0f2238;--on:#fff;--mut:#44566a;--hov:#d3dee7;--rule:#e8eef3;--foot:#0f2238}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1a2a;--paper:#13263b;--ink:#eef3f7;--on:#0c1a2a;--mut:#a5b6c6;--hov:#1d3550;--rule:#26405b;--foot:#07111d}
+[data-theme=dark] .l-ts{--c:#4d7cf0}[data-theme=dark] .l-next{--c:#a765d8}[data-theme=dark] .l-ds{--c:#f2463d}[data-theme=dark] .l-test{--c:#22ab64}
+body{background:var(--bg)}
+.v-line .theme{display:grid;place-items:center;width:40px;height:40px;margin:0 -8px;padding:0;border:0;background:none;border-radius:6px}.v-line svg.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}.v-line .theme .ic{width:23px;height:23px}
+@media(hover:hover){.v-line .theme:hover{background:var(--hov)}}
+/* começo da linha */
+.v-line .start h3{font-weight:900;letter-spacing:-.035em;line-height:.88}.v-line .end h3{display:flex;align-items:center;gap:10px;font-size:34px}.v-line .end p{margin-top:6px!important}
+@media (min-width:1261px) and (min-height:600px){.v-line .start{left:10440px;top:326px;width:690px}.v-line .start h3{font-size:100px;margin-left:-5px!important}.v-line .start p{margin-top:22px!important;font-size:22px;max-width:600px}.v-line .end{left:11222px;top:var(--y);width:370px;transform:translateY(-50%)}}
+@media not all and (min-width:1261px) and (min-height:600px){.v-line .start h3{font-size:min(15.5vw,96px)}.v-line .start{padding-bottom:36px}.v-line .start p{margin-top:16px!important}}
+[data-theme=dark] .v-line .go:not(:hover){box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--ink) 45%,transparent)}
+
+/* barra: a página como uma linha de quatro estações */
+.l-ia{--c:#95572b}[data-theme=dark] .l-ia{--c:#c98450}
+.v-line .top{position:fixed;inset:0 0 auto;z-index:10;height:62px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;padding:0 32px;background:var(--bg);font-size:17px;white-space:nowrap}
+.v-line .top button:not(.lang){border:0;background:none}
+.v-line .me{justify-self:start;padding:8px 0;font-size:22px;font-weight:900;letter-spacing:-.03em}
+.v-line .mini{position:relative;display:flex;gap:6px;height:100%}
+.v-line .mini button{padding:9px 15px 26px;font-weight:600;color:var(--mut);position:relative}
+.v-line .mini button::after{content:"";position:absolute;left:50%;bottom:12px;width:13px;height:13px;margin-left:-6.500px;border-radius:50%;background:var(--bg);border:3.500px solid var(--ink)}
+.v-line .mini [aria-current]{color:var(--ink);font-weight:800}
+.v-line .rail{position:absolute;left:var(--a,0);width:var(--rw,0);bottom:16px;height:5px;background:var(--track)}.v-line .rail b{position:absolute;inset:0;background:#e2231a;transform:scaleX(var(--p,0));transform-origin:0 0}
+.v-line .train{position:absolute;z-index:1;left:-17px;bottom:10.500px;width:34px;height:16px;border-radius:8px;background:#e2231a;border:3px solid var(--bg);transform:translateX(var(--at,0));pointer-events:none}
+.v-line .tools{justify-self:end;display:flex;align-items:center;gap:20px}.v-line .tools a:not(.btn),.v-line .lang{color:var(--ink)}.v-line .tools .btn{padding:8px 15px}
+.v-line .burger{display:none;align-items:center;gap:10px;height:44px;padding:0;font-weight:750;position:relative}
+.v-line .menu{width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:76px 24px 32px;background:var(--bg);color:var(--ink);overflow:auto}
+.v-line .menu[open]{display:flex;flex-direction:column}
+.v-line .shut{position:absolute;right:12px;top:8px;width:46px;height:46px;border:0;background:none;display:grid;place-items:center}.v-line .shut .ic{width:27px;height:27px}
+.v-line .menu nav{display:grid;position:relative}.v-line .menu nav::before{content:"";position:absolute;left:9px;top:39px;bottom:39px;width:12px;background:#e2231a}
+.v-line .menu nav button{position:relative;border:0;background:none;text-align:left;padding:15px 0 15px 50px;font-size:42px;line-height:48px;font-weight:900;letter-spacing:-.03em}
+.v-line .menu nav button::before{content:"";position:absolute;left:0;top:24px;width:30px;height:30px;border-radius:50%;border:6px solid var(--ink);background:var(--paper)}
+.v-line .menu p{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:auto!important;padding-top:34px;font-size:20px}.v-line .menu p>*{color:var(--ink);font-size:20px;line-height:44px}.v-line .menu>.btn{margin-top:14px;text-align:center;padding:14px;font-size:20px}
+:root{--track:#b9c8d5}:root[data-theme=dark]{--track:#33506e}
+@media(hover:hover){.v-line .mini button:hover,.v-line .me:hover{color:var(--ink);text-decoration:underline;text-underline-offset:.2em}}
+@media(max-width:1579px){.v-line .top{padding:0 24px;gap:16px;font-size:16px}.v-line .tools{gap:15px}.v-line .mini{gap:0}.v-line .mini button{padding-inline:12px}}
+@media not all and (min-width:1261px) and (min-height:600px){.v-line .top{height:60px;grid-template-columns:1fr auto;padding:0 20px}.v-line .mini,.v-line .tools>a{display:none}.v-line .burger{display:flex}.v-line .tools{gap:14px}
+.v-line .burger i{position:absolute;right:0;top:17px;width:24px;height:3px;background:var(--ink)}.v-line .burger i+i{top:25px}.v-line .burger span{padding-right:32px}}
+@media(max-width:480px){.v-line .burger{width:44px}.v-line .burger span{position:absolute;clip-path:inset(50%);width:1px}.v-line .burger i{right:10px}.v-line .me{font-size:20px}.v-line .tools{gap:12px}}
+@media(max-width:350px){.v-line .tools .lang{display:none}}
+/* títulos de seção */
+.v-line :is(.more,.skills)>h2{font-size:clamp(50px,8.600vw,124px);line-height:.88;font-weight:900;letter-spacing:-.04em}
+.v-line .more>h2{margin:110px 0 40px -.04em!important}
+/* cartazes de projeto */
+.v-line .ads{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.v-line .ad{position:relative;isolation:isolate;overflow:hidden;border-radius:8px;background:var(--p);color:var(--t,#fff);padding:34px 36px 0;display:flex;flex-direction:column}
+.v-line .p-lumu{grid-column:span 7;height:645px}.v-line .p-split{grid-column:span 5;grid-row:span 2}.v-line .p-ops{grid-column:span 7;height:535px}.v-line .p-host{grid-column:1/-1;height:620px}
+.p-lumu{--p:#f2a100;--t:#0f2238}.p-split{--p:#11783f}.p-ops{--p:#c91d15}.p-host{--p:#2350c4}
+.v-line .say{display:grid;justify-items:start}
+.v-line .ad h3{font-size:clamp(40px,4.500vw,64px);line-height:.92;font-weight:900;letter-spacing:-.035em}
+.v-line .ad p{margin-top:14px!important;font-size:21px;line-height:1.32;max-width:30em}
+.v-line .ad ul{list-style:none;padding:0!important;margin:20px 0 0!important;display:grid;gap:8px;font-weight:650}
+.v-line .ad li{display:flex;gap:11px;line-height:1.25;margin:0}.v-line .ad li .ic{width:22px;height:22px;margin-top:1px;stroke-width:2.100}
+.v-line .ad .by{font-size:17px;margin-top:20px!important}
+.v-line .see{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:11px 14px 11px 18px;border-radius:6px;background:var(--t,#fff);color:var(--p);font-weight:800;text-decoration:none;font-size:19px;line-height:1.2}
+.v-line .see::after{content:"";position:absolute;inset:0;z-index:1}.v-line .see .ic{width:20px;height:20px;stroke-width:3;transition:transform 180ms ease-out}
+.v-line .ad .shot{flex:1;min-height:0;position:relative}.v-line .ad img{display:block;height:auto}
+.v-line .shot>*{transition:transform 260ms cubic-bezier(.22,1,.36,1)}
+.v-line .p-lumu .say{grid-template-columns:1fr auto;column-gap:28px}.v-line .p-lumu .say>*{grid-column:1}.v-line .p-lumu .by{display:none}.v-line .p-lumu .see{grid-column:2;grid-row:1;margin-top:2px;align-self:start}.v-line .p-lumu ul{grid-column:1/-1!important;display:flex;flex-wrap:wrap;gap:8px 24px}
+.v-line .p-lumu .shot{margin:34px -36px 0 0}
+.v-line .win{position:absolute;left:0;top:0;right:-4%;border-radius:10px 0 0 0;overflow:hidden;background:#0b1a2b}.v-line .win span{display:block;margin:9px auto 9px 11px;width:max-content;padding:4px 16px;border-radius:5px;background:#24374d;color:#dbe5ee;font-size:15px;line-height:20px}.v-line .win img{width:100%}
+.v-line .p-lumu .hand{position:absolute;right:52px;top:78px;width:208px;border:7px solid #0b1a2b;border-radius:24px;outline:3px solid var(--p)}
+.v-line .p-split .shot{margin:34px -36px 0 0;min-height:250px}.v-line .p-split .shot img{position:absolute;left:0;top:0;width:calc(100% + 70px);height:auto;min-height:100%;object-fit:cover;object-position:0 0;max-width:none;border-radius:8px 0 0 0}
+.v-line .modes{position:relative;z-index:2;display:flex;margin-top:30px;border-radius:7px;background:#0a5229;padding:4px;font-size:17px;font-weight:700}
+.v-line .modes button{flex:auto;border:0;border-radius:5px;background:none;color:#fff;padding:9px 8px;line-height:1.200;white-space:nowrap}.v-line .modes [aria-pressed=true]{background:#fff;color:#0a5229}
+.v-line .desk{position:relative;height:290px;margin-top:22px}
+.v-line .pane{position:absolute;width:var(--w);height:var(--h);left:var(--l);top:var(--u);overflow:hidden;border:7px solid #0b1a14;border-radius:7px;transition:left 260ms cubic-bezier(.22,1,.36,1),top 260ms cubic-bezier(.22,1,.36,1),width 260ms cubic-bezier(.22,1,.36,1),height 260ms cubic-bezier(.22,1,.36,1);background:linear-gradient(#8fc4f5 0 58%,#5fa53a 58% 68%,#7a5434 68%)}
+.v-line .pane+.pane{background:linear-gradient(#26345f 0 58%,#3f7a35 58% 68%,#5b402b 68%)}
+.v-line .pane img{position:absolute;left:50%;bottom:18%;height:62%!important;width:auto;transform:translateX(-50%);image-rendering:pixelated}
+.v-line .foot{position:absolute;bottom:var(--fb,0);left:var(--f);width:84px;height:26px;margin-left:-42px;background:linear-gradient(#0b1a14 0 0) 50% 0/26px 100% no-repeat,linear-gradient(#0b1a14 0 0) 0 100%/100% 7px no-repeat;transition:left 260ms cubic-bezier(.22,1,.36,1)}
+.v-line .desk{--w:41.500%;--h:264px;--u:0px;--f:50%}.v-line .pane{--l:9%}.v-line .pane+.pane{--l:calc(50.500% - 7px)}
+.v-line [data-m="1"]{--w:82%;--h:135px}.v-line [data-m="1"] .pane{--l:9%}.v-line [data-m="1"] .pane+.pane{--u:128px}
+.v-line [data-m="2"]{--w:48.500%;--h:176px;--u:44px;--fb:44px}.v-line [data-m="2"] .pane{--l:0%}.v-line [data-m="2"] .pane+.pane{--l:51.500%}.v-line [data-m="2"] .foot{--f:24.250%}.v-line [data-m="2"] .foot+.foot{--f:75.750%}
+.v-line .p-ops{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.050fr);gap:34px}.v-line .p-ops .say{align-content:start;padding-bottom:34px}
+.v-line .key{display:flex;align-items:center;gap:12px;font-weight:650}.v-line .p-ops .key{font-size:19px;line-height:1.200}.v-line kbd{flex:none;font:800 20px/1 Sofia,sans-serif;padding:10px 12px 13px;border-radius:7px;background:#fff;color:#8e0f09;box-shadow:inset 0 -5px 0 #e3c2c0}
+.v-line .p-ops .by{display:none}
+.v-line .p-ops .shot{height:100%;margin-right:-36px}.v-line .p-ops .shot img{position:absolute;width:366px;left:0;top:4px;max-width:none;border-radius:6px}.v-line .p-ops .shot .over{left:16px;top:300px;outline:3px solid var(--p)}
+.v-line .p-host{display:grid;grid-template-columns:350px minmax(0,1fr);gap:48px}.v-line .p-host .say{align-content:start}
+.v-line .p-host .shot{height:100%;margin-right:-36px}.v-line .p-host .wide{position:absolute;left:0;top:4px;width:118%;max-width:none;border-radius:8px 0 0 0}
+.v-line .p-host .hand{position:absolute;right:54px;top:112px;width:236px;border:7px solid #0c1220;border-radius:26px;outline:3px solid var(--p)}.v-line .p-host .inv{position:absolute;left:-34px;bottom:-72px;width:292px;border-radius:6px;outline:3px solid var(--p)}
+@media(hover:hover){.v-line .ad:hover .see .ic{transform:translate(3px,-3px)}.v-line .ad:hover .hand{transform:translateY(-10px)}.v-line .ad:hover .over{transform:translate(-8px,-8px)}.v-line .ad:hover .inv{transform:translateY(-10px)}.v-line .modes [aria-pressed=false]:hover{background:#0f6b37}}
+.v-line .ad:has(.see:focus-visible){outline:4px solid var(--ink);outline-offset:3px}
+@media(max-width:1100px){.v-line .ads .ad{grid-column:1/-1;grid-row:auto}.v-line .p-split .shot{height:420px;flex:none}}
+@media(max-width:760px){.v-line .ads .ad{display:flex;height:auto;gap:0;padding:26px 22px 0}.v-line .ad p{font-size:18.500px}.v-line .p-lumu .say{display:grid;grid-template-columns:1fr}.v-line .p-lumu .see{grid-column:1;grid-row:auto;margin-top:20px}.v-line .ad ul,.v-line .p-lumu ul{display:grid}
+.v-line .ads .shot{flex:none;height:auto;margin:28px -22px 0 0;min-height:0}.v-line .p-lumu .shot{height:330px}.v-line .win{width:560px}.v-line .p-lumu .hand{width:150px;right:26px;top:66px}
+.v-line .p-split .shot{height:260px}.v-line .modes{font-size:15px;margin-inline:-6px}.v-line .modes button{padding:10px 5px;white-space:normal}.v-line .desk{height:210px}.v-line .desk{--h:184px}.v-line [data-m="1"]{--h:95px}.v-line [data-m="1"] .pane+.pane{--u:88px}.v-line [data-m="2"]{--h:112px;--u:44px;--fb:28px}
+.v-line .p-ops .say{padding:0}.v-line .p-ops .shot{height:330px}.v-line .p-ops .shot img{width:330px}.v-line .p-ops .shot .over{left:36px;top:196px}
+.v-line .p-host .shot{height:400px}.v-line .p-host .wide{width:640px}.v-line .p-host .hand{width:170px;right:26px;top:74px}.v-line .p-host .inv{display:none}}
+/* competências: segundo mapa */
+.v-line .skills{overflow:hidden;padding:110px max(32px,calc(50vw - 640px)) 120px}.v-line .skills>h2{margin:0 0 44px -.04em!important}
+.v-line .net{position:relative}.v-line .net-t{position:absolute;left:0;top:0;overflow:visible}
+.v-line .grp h3{display:inline-block;background:var(--c);color:#fff;font-size:21px;line-height:1;font-weight:800;letter-spacing:-.01em;padding:7px 11px 8px;border-radius:5px;white-space:nowrap}.v-line .grp:is(.l-web,.l-react) h3,[data-theme=dark] .v-line .grp h3{color:#0c1a2a}
+.v-line .net .grp ul{list-style:none;padding:0!important;margin:0}.v-line .grp li{position:relative;display:flow-root;padding-left:26px;min-height:42px}
+.v-line .grp li>:is(span,button){display:block;font-size:19px;line-height:26px;padding:8px 0;white-space:nowrap}.v-line .grp li>span{color:var(--mut)}
+.v-line .grp li>button{border:0;background:none;border-radius:6px;font-weight:750;padding:4px 9px;margin:4px 0 0 -9px;text-align:left}.v-line .grp li>button[aria-pressed=true]{background:var(--ink);color:var(--on)}
+.v-line .grp li::before{content:"";position:absolute;left:-4px;top:17px;width:8px;height:8px;border-radius:50%;background:#fff}
+.v-line .grp .hot::before{--b:5px;width:calc(var(--r)*2);height:calc(var(--r)*2);left:calc(var(--r)*-1);top:calc(21px - var(--r));background:var(--paper);border:var(--b) solid var(--ink)}
+.v-line .sign{background:var(--ink);color:var(--on);border-radius:8px;overflow:hidden}.v-line .sign h4{margin:0;background:var(--c);color:#fff;font-size:30px;line-height:1;font-weight:900;letter-spacing:-.025em;padding:13px 18px 14px}.v-line .sign:is(.l-web,.l-react) h4,[data-theme=dark] .v-line .sign h4{color:#0c1a2a}
+.v-line .sign p{padding:14px 18px 0;font-size:16px;opacity:.8}.v-line .net .sign ul{list-style:none;margin:0;padding:4px 18px 14px!important}.v-line .net .sign li{padding:5px 0;min-height:0;font-size:17px;line-height:1.200}.v-line .sign li::before{display:none}.v-line .sign b{display:block;font-weight:750}.v-line .sign time{opacity:.8;font-size:16px}
+.v-line .net .sign.long li{padding:3px 0;font-size:16px}.v-line .sign.long time{font-size:15px}
+@media(hover:hover){.v-line .grp li>button:not([aria-pressed=true]):hover{background:var(--hov)}}
+.v-line .edu{display:grid;grid-template-columns:repeat(3,1fr);margin-top:76px;position:relative}.v-line .edu::before{content:"";position:absolute;left:-50vw;right:33.330%;margin-right:-10px;top:8px;height:16px;background:var(--ink)}
+.v-line .edu>div{position:relative;padding:48px 32px 0 0}.v-line .edu>div::before{content:"";position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--paper);border:6px solid var(--ink)}
+.v-line .edu h3{font-size:26px;line-height:1.050;margin-bottom:8px!important}
+@media (min-width:1261px) and (min-height:600px){
+.v-line .grp{position:absolute}.v-line .grp h3{margin-left:17px}.v-line .grp ul{margin-top:0}.v-line .grp h3{height:36px;margin-bottom:6px!important}
+.v-line .sign{position:absolute;right:0;width:calc(20% + 4px)}
+.v-line .net-t path{stroke-dasharray:1.001 1;stroke-dashoffset:1.001}.v-line .net.run .net-t path{stroke-dashoffset:0;transition:stroke-dashoffset 1000ms cubic-bezier(.65,0,.2,1) var(--d)}}
+@media not all and (min-width:1261px) and (min-height:600px){
+.v-line .skills{padding:70px 20px 80px}.v-line .net{columns:2;column-gap:40px}.v-line .grp{break-inside:avoid;position:relative;padding:0 0 34px 16px}.v-line .grp::before{content:"";position:absolute;left:8px;top:0;width:16px;bottom:54px;background:var(--c)}.v-line .grp h3{margin:0 0 6px -16px!important;position:relative}
+.v-line .grp ul{position:relative}.v-line .grp li>:is(span,button){white-space:normal}.v-line .grp li{min-height:44px}.v-line .sign{margin:8px 0 12px}.v-line .edu{margin-top:44px}}
+@media(min-width:1261px) and (max-width:1339px){.v-line .grp li>:is(span,button){font-size:17.500px}}
+@media(max-width:700px){.v-line .net{columns:1}.v-line .edu{grid-template-columns:1fr;gap:26px}.v-line .edu::before{left:8px;right:auto;width:16px;top:8px;height:auto;bottom:76px;margin:0}.v-line .edu>div{padding:2px 0 0 48px}.v-line .more>h2{margin-top:76px!important}}
+@media(prefers-reduced-motion:reduce){.v-line .net-t path{stroke-dashoffset:0!important}}
+</style></head><body><div id="stage"></div><script>const L={"pt":{"html":"pt-BR","role":"Frontend Engineer","tags":"React · TypeScript · Design Systems · Web Architecture","lead":"Construo Design Systems, bibliotecas de componentes e aplicações web.","about":"Engenharia frontend com mais de 8 anos de experiência em aplicações web, Design Systems e bibliotecas de componentes com React, Next.js, TypeScript e Web Components. Foco em arquitetura, performance, acessibilidade e interfaces complexas, da definição técnica à integração com o produto. Também desenvolvo soluções com agentes de IA para automatizar etapas da engenharia de software.","h":{"about":"Sobre","exp":"Experiência","proj":"Projetos","skills":"Competências","edu":"Formação","lang":"Idiomas","contact":"Contato"},"cv":"Baixar currículo (PDF)","cvOther":"Resume in English","mail":"Enviar e-mail","loc":"Ribeirão Preto, SP, Brasil","phone":"Telefone","exp":[{"co":"BIG2be","roles":[["UI/UX Engineering Manager","2026"],["Front-End Engineer","Nov 2025 – 2026"]],"sum":"Design System, Portal administrativo e Web Ecommerce.","li":["Desenvolvimento do Design System desde a primeira versão: tokens, estilos, componentes base e arquitetura da biblioteca React, com evolução para a V2.","Módulos de campanhas no Portal, com jornadas multietapas, segmentação e canais de e-mail, SMS, RCS e WhatsApp.","Web Ecommerce white-label e mobile-first com Next.js, SSR, BFF e arquitetura multi-tenant, incluindo fluxos de identificação, endereço e pagamento.","Participação na definição de arquitetura frontend e padrões de UI/UX, da prototipação à implementação.","Agentes de IA para automação de atividades de engenharia e recursos de IA generativa com Google Gemini."],"st":"React, Next.js, TypeScript, Tailwind CSS, DaisyUI, Storybook, Zustand, TanStack Query, Zod, Vitest, Playwright, Figma"},{"co":"AB InBev (Ambev Tech)","roles":[["Design System & Web Framework Frontend Engineer","Jan 2024 – Jun 2025"],["Front-End Engineer, Zé Delivery","Jul 2023 – Dez 2023"]],"sum":"ABI Web Framework, framework corporativo de Web Components usado por diferentes marcas da companhia.","li":["Componentes reutilizáveis com Stencil e TypeScript, usando Shadow DOM, slots, ::part e attribute reflection.","Evolução da arquitetura de design tokens e CSS Variables para múltiplos temas e marcas.","Integração de Web Components com React/Next.js, incluindo estratégias de fallback para SSR.","Mapa interativo configurável por dados, com marcadores e filtros.","Documentação e playgrounds no Storybook, com melhorias de acessibilidade e das APIs.","No Zé Delivery, migração de aplicações internas para o novo Design System."],"st":"Stencil.js, Web Components, TypeScript, React, Next.js, Storybook, Design Tokens, Jest"},{"co":"Independente & Freelance","roles":[["Fullstack & UI/UX Engineer","Jul 2025 – Atual"]],"sum":"Produtos próprios, sites e aplicações sob demanda, da arquitetura à interface.","li":[],"st":"React, Next.js, TypeScript, Node.js, Prisma, PostgreSQL, Playwright, GitHub Actions"},{"co":"Raro Labs","roles":[["Front-End Engineer","Nov 2021 – Jun 2023"]],"sum":"Aplicações para os setores financeiro e energético, incluindo projetos para BBCE, EHUB e BMG.","li":["Páginas, formulários e fluxos de negócio integrados a APIs, com componentes reutilizáveis e testes em Jest."],"st":"React, Next.js, TypeScript, Redux, Formik, Styled Components, Firebase, Azure DevOps"},{"co":"Ploomes","roles":[["Front-End Engineer","Set 2020 – Set 2021"]],"sum":"Modernização do CRM, com migração gradual de Angular para React e construção de uma biblioteca de UI.","li":[],"st":"React, Angular, TypeScript, Styled Components, OData"},{"co":"CoreBiz","roles":[["Front-End Developer","Ago 2020 – Set 2020"]],"sum":"Interfaces para lojas virtuais em VTEX.","li":[]},{"co":"Adekz Tecnologia","roles":[["Full Stack Developer & UI/UX Designer","Jun 2019 – Jul 2020"]],"sum":"Projetos web e mobile de ponta a ponta: requisitos com clientes, identidade visual, interface, desenvolvimento e entrega.","li":[],"st":"React, React Native, PHP, MySQL, Adobe XD"},{"co":"Agily Tecnologia","roles":[["Estágio em Desenvolvimento Web","Jul 2018 – Dez 2018"]],"sum":"CRMs, sistemas educacionais e landing pages.","li":[]}],"proj":[["MC SplitKit","Launcher de tela dividida e dois monitores para Minecraft no Windows.","PowerShell","https://github.com/murilomattioli/mc-splitkit"],["MCHostKit","Painel para hospedar um servidor de Minecraft para amigos no próprio PC.","PowerShell","https://github.com/murilomattioli/mc-hostkit"],["OpenBLOPS Kit","Instalador que leva tela dividida local ao Black Ops no PC, sobre a cópia da Steam.","PowerShell","https://github.com/murilomattioli/openblops-kit"],["LUMU TECH","Desenvolvimento de sites, apps e sistemas sob medida.","Web","https://lumutech.com.br"]],"skills":[["Design Systems","Design Tokens, Component APIs, Theming, Shadow DOM, Storybook, Acessibilidade/WCAG"],["Frontend","React, Next.js, TypeScript, JavaScript, HTML, CSS, Web Components, Stencil.js, Zustand, Redux, TanStack Query, React Hook Form, Zod, Tailwind CSS, Styled Components, Motion"],["Arquitetura","SSR, BFF, Multi-tenant, White-label, Server-Driven UI, REST APIs"],["IA & Automação","Agentes de IA, Orquestração, Context Engineering, Claude Code, Google Gemini"],["Testes & DevOps","Jest, Testing Library, Vitest, Playwright, GitHub Actions, Azure DevOps"],["Backend & Dados","Node.js, C#, ASP.NET, PostgreSQL, MySQL, Prisma"],["Design","Figma, UI/UX Design, Prototipação"],["Multiplataforma","React Native, Tauri 2, IndexedDB"]],"edu":[["Universidade Paulista (UNIP), bolsa Prouni","Estudos em Ciência da Computação, 2018 – 2020"],["SENAC Jaboticabal","Técnico em Informática para Internet, 2016 – 2018"]],"lang":"Português nativo, inglês avançado","file":"Murilo-Mattioli-CV-PT.pdf","other":"Murilo-Mattioli-CV-EN.pdf"},"en":{"html":"en","role":"Frontend Engineer","tags":"React · TypeScript · Design Systems · Web Architecture","lead":"I build Design Systems, component libraries and web applications.","about":"Frontend engineer with 8+ years of experience in web applications, Design Systems and component libraries using React, Next.js, TypeScript and Web Components. Focused on architecture, performance, accessibility and complex interfaces, from technical definition to product integration. I also build AI agent solutions that automate parts of the software engineering process.","h":{"about":"About","exp":"Experience","proj":"Projects","skills":"Skills","edu":"Education","lang":"Languages","contact":"Contact"},"cv":"Download resume (PDF)","cvOther":"Currículo em português","mail":"Send an email","loc":"Ribeirão Preto, SP, Brazil","phone":"Phone","exp":[{"co":"BIG2be","roles":[["UI/UX Engineering Manager","2026"],["Front-End Engineer","Nov 2025 – 2026"]],"sum":"Design System, admin Portal and Web Ecommerce.","li":["Built the Design System from its first version: tokens, styles, base components and React library architecture, then evolved it to V2.","Campaign modules in the Portal, with multi-step journeys, segmentation and email, SMS, RCS and WhatsApp channels.","White-label, mobile-first Web Ecommerce with Next.js, SSR, BFF and multi-tenant architecture, including identification, address and payment flows.","Contributed to frontend architecture and UI/UX standards, from prototyping to implementation.","AI agents that automate engineering activities, and generative AI features with Google Gemini."],"st":"React, Next.js, TypeScript, Tailwind CSS, DaisyUI, Storybook, Zustand, TanStack Query, Zod, Vitest, Playwright, Figma"},{"co":"AB InBev (Ambev Tech)","roles":[["Design System & Web Framework Frontend Engineer","Jan 2024 – Jun 2025"],["Front-End Engineer, Zé Delivery","Jul 2023 – Dec 2023"]],"sum":"ABI Web Framework, a corporate Web Components framework used across different company brands.","li":["Reusable components with Stencil and TypeScript, using Shadow DOM, slots, ::part and attribute reflection.","Evolved the design token and CSS Variables architecture to support multiple themes and brands.","Integrated Web Components with React/Next.js, including SSR fallback strategies.","Data-configurable interactive map with markers and filters.","Storybook documentation and playgrounds, with accessibility and API improvements.","At Zé Delivery, migrated internal applications to the new Design System."],"st":"Stencil.js, Web Components, TypeScript, React, Next.js, Storybook, Design Tokens, Jest"},{"co":"Independent & Freelance","roles":[["Fullstack & UI/UX Engineer","Jul 2025 – Present"]],"sum":"Own products, websites and custom applications, from architecture to interface.","li":[],"st":"React, Next.js, TypeScript, Node.js, Prisma, PostgreSQL, Playwright, GitHub Actions"},{"co":"Raro Labs","roles":[["Front-End Engineer","Nov 2021 – Jun 2023"]],"sum":"Applications for the financial and energy sectors, including projects for BBCE, EHUB and BMG.","li":["Pages, forms and business flows integrated with APIs, with reusable components and Jest tests."],"st":"React, Next.js, TypeScript, Redux, Formik, Styled Components, Firebase, Azure DevOps"},{"co":"Ploomes","roles":[["Front-End Engineer","Sep 2020 – Sep 2021"]],"sum":"CRM modernization, with a gradual Angular to React migration and a new UI library.","li":[],"st":"React, Angular, TypeScript, Styled Components, OData"},{"co":"CoreBiz","roles":[["Front-End Developer","Aug 2020 – Sep 2020"]],"sum":"Online store interfaces on VTEX.","li":[]},{"co":"Adekz Tecnologia","roles":[["Full Stack Developer & UI/UX Designer","Jun 2019 – Jul 2020"]],"sum":"End-to-end web and mobile projects: client requirements, visual identity, interface, development and delivery.","li":[],"st":"React, React Native, PHP, MySQL, Adobe XD"},{"co":"Agily Tecnologia","roles":[["Web Development Intern","Jul 2018 – Dec 2018"]],"sum":"CRMs, educational systems and landing pages.","li":[]}],"proj":[["MC SplitKit","Splitscreen and dual-monitor Minecraft launcher for Windows.","PowerShell","https://github.com/murilomattioli/mc-splitkit"],["MCHostKit","Panel to host a Minecraft server for friends on your own PC.","PowerShell","https://github.com/murilomattioli/mc-hostkit"],["OpenBLOPS Kit","Installer that brings local split-screen to Black Ops on PC, on top of your Steam copy.","PowerShell","https://github.com/murilomattioli/openblops-kit"],["LUMU TECH","Custom websites, apps and systems.","Web","https://lumutech.com.br"]],"skills":[["Design Systems","Design Tokens, Component APIs, Theming, Shadow DOM, Storybook, Accessibility/WCAG"],["Frontend","React, Next.js, TypeScript, JavaScript, HTML, CSS, Web Components, Stencil.js, Zustand, Redux, TanStack Query, React Hook Form, Zod, Tailwind CSS, Styled Components, Motion"],["Architecture","SSR, BFF, Multi-tenant, White-label, Server-Driven UI, REST APIs"],["AI & Automation","AI Agents, Orchestration, Context Engineering, Claude Code, Google Gemini"],["Testing & DevOps","Jest, Testing Library, Vitest, Playwright, GitHub Actions, Azure DevOps"],["Backend & Data","Node.js, C#, ASP.NET, PostgreSQL, MySQL, Prisma"],["Design","Figma, UI/UX Design, Prototyping"],["Cross-platform","React Native, Tauri 2, IndexedDB"]],"edu":[["Universidade Paulista (UNIP), Prouni scholarship","Computer Science coursework, 2018 – 2020"],["SENAC Jaboticabal","Technical Degree in Internet Computing, 2016 – 2018"]],"lang":"Portuguese (native), English (advanced)","file":"Murilo-Mattioli-CV-EN.pdf","other":"Murilo-Mattioli-CV-PT.pdf"}};
+let lang = (new URLSearchParams(location.search).get('l') || (navigator.language.startsWith('pt') ? 'pt' : 'en')) === 'en' ? 'en' : 'pt';
+const E = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const MAIL='mattioli.murilo@gmail.com', GH='https://github.com/murilomattioli', LI='https://www.linkedin.com/in/mrlmttl/', PDF='';
+const X={pt:{other:'English',ol:'en',next:'Próxima parada: seu time',open:'Disponível para novas oportunidades',go:'Seguir para',lines:'Linhas',now:'2026',start:'Ponto de partida',
+  map:'Mapa da carreira',mail:'Enviar e-mail',cv:'Baixar currículo',ln:{ui:'UI/UX',react:'React',ds:'Design Systems',ts:'TypeScript',next:'Next.js',test:'Testes',web:'Web'},
+  plastic:'Plástico',col:{green:'Verde',red:'Vermelho',blue:'Azul',gray:'Cinza'},radius:'Raio',width:'Largura',dark:'Modo escuro',drag:'Puxe uma letra. Mexa nas peças.',
+  manual:'Manual de montagem',manualP:'Oito etapas, da mais recente à primeira. Cada empresa encaixou uma camada.',step:'Etapa',parts:'Peças usadas',kits:'Outros kits',list:'Lista de peças',miss:'Falta uma peça no seu time?'},
+ en:{other:'Português',ol:'pt',next:'Next stop: your team',open:'Open to new opportunities',go:'Continue to',lines:'Lines',now:'2026',start:'Where it started',
+  map:'Career map',mail:'Send an email',cv:'Download resume',ln:{ui:'UI/UX',react:'React',ds:'Design Systems',ts:'TypeScript',next:'Next.js',test:'Testing',web:'Web'},
+  plastic:'Plastic',col:{green:'Green',red:'Red',blue:'Blue',gray:'Gray'},radius:'Radius',width:'Width',dark:'Dark mode',drag:'Pull a letter. Play with the parts.',
+  manual:'Assembly manual',manualP:'Eight steps, from the latest to the first. Each company added a layer.',step:'Step',parts:'Parts used',kits:'Other kits',list:'Parts list',miss:'Is your team missing a piece?'}};
+const T=()=>({...L[lang],x:X[lang]});
+const span=j=>j.roles.at(-1)[1].split(' – ')[0]+' – '+(j.roles[0][1].split(' – ')[1]||'2026');
+const langBtn=t=>`<button class="lang" data-act="lang" lang="${t.x.ol}">${t.x.other}</button>`;
+const ul=j=>j.li.length?`<ul>${j.li.map(i=>`<li>${E(i)}</li>`).join('')}</ul>`:'';
+const roles=j=>j.roles.map(r=>`<p class="role"><b>${E(r[0])}</b> <time>${r[1]}</time></p>`).join('');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+let cleanup=()=>{};
+
+const icon=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${n==='sun'?'<circle cx="12" cy="12" r="4.4"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7"/>':'<path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z"/>'}</svg>`;
+const ADS=[['lumu','LUMU TECH','https://lumutech.com.br'],['split','MC SplitKit',GH+'/mc-splitkit'],['ops','OpenBLOPS Kit',GH+'/openblops-kit'],['host','MCHostKit',GH+'/mc-hostkit']];
+const ads=(l,t)=>ADS.map(([id,name,url],i)=>({id,name,url,text:t[i][0],by:t[i][1],alt:t[i][2],img:id+(id==='host'?'':'-'+l),w:[1920,757,498,1440][i],h:[1242,600,493,900][i]}));
+Object.assign(X.pt,{own:'Projeto próprio',booking:'Agendamento de salas',toDark:'Ativar modo escuro',toLight:'Ativar modo claro',
+ edu:{uni:{go:'UNIP',co:'Universidade Paulista (UNIP)',role:['Estudos em Ciência da Computação','2018 – 2020'],sum:'Bolsista do Prouni. Estudos conciliados com o estágio na Agily e o trabalho na Adekz.'},
+  start:{go:'o início dos estudos',co:'Início dos<br>estudos.',sum:'Em 2016, comecei os estudos em tecnologia com o curso técnico em Informática para Internet, junto com o ensino médio.'},
+  tech:{co:'Curso técnico',sum:'<b>Informática para Internet</b><br>SENAC Jaboticabal, 2016 – 2018'},school:{co:'Ensino médio',sum:'Cursado no mesmo período do técnico'}},
+ eduList:[['Universidade Paulista (UNIP)','Estudos em Ciência da Computação, 2018 – 2020'],['SENAC Jaboticabal','Técnico em Informática para Internet, 2016 – 2018']],
+ ads:ads('pt',[['Sites, apps e sistemas sob medida, do briefing ao lançamento.','Site no ar','Página inicial da LUMU TECH'],
+  ['Dois jogadores de Minecraft no mesmo PC: tela dividida ou um jogo por monitor.','PowerShell, código aberto','Painel do MC SplitKit com os dois jogadores'],
+  ['Leva a tela dividida local ao Black Ops no PC, sobre a cópia da Steam.','PowerShell, código aberto','Tela de controles do OpenBLOPS Kit'],
+  ['Um painel para hospedar um servidor de Minecraft para amigos no próprio PC.','Tauri 2, Rust e PowerShell, código aberto','Painel do MCHostKit com jogadores, console e mundo']])});
+Object.assign(X.en,{own:'Own project',booking:'Room booking system',toDark:'Turn on dark mode',toLight:'Turn on light mode',
+ edu:{uni:{go:'UNIP',co:'Universidade Paulista (UNIP)',role:['Computer Science coursework','2018 – 2020'],sum:'Prouni scholarship, awarded by the Brazilian federal government. Studied while working at Agily and Adekz.'},
+  start:{go:'where my studies began',co:'Where my<br>studies began.',sum:'In 2016, I began studying technology with a technical degree in Internet Computing, alongside high school.'},
+  tech:{co:'Technical degree',sum:'<b>Internet Computing</b><br>SENAC Jaboticabal, 2016 – 2018'},school:{co:'High school',sum:'Attended alongside the technical course'}},
+ eduList:[['Universidade Paulista (UNIP)','Computer Science coursework, 2018 – 2020'],['SENAC Jaboticabal','Technical Degree in Internet Computing, 2016 – 2018']],
+ ads:ads('en',[['Custom websites, apps and systems, from briefing to launch.','Live website','LUMU TECH home page'],
+  ['Two Minecraft players on one PC: split screen or one game per monitor.','PowerShell, open source','MC SplitKit panel with both players'],
+  ['Brings local split screen to Black Ops on PC, on top of your Steam copy.','PowerShell, open source','OpenBLOPS Kit controls screen'],
+  ['A panel to host a Minecraft server for friends on your own PC.','Tauri 2, Rust and PowerShell, open source','MCHostKit panel with players, console and world']])});
+X.pt.ln.edu='Estudos';X.en.ln.edu='Studies';
+
+/* Navegação, projetos e mapa de competências. */
+const PATHS={up:'M7 17 17 7M8.5 7H17v8.5',player:'M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4.5 21c.6-4.4 3.4-6.6 7.5-6.6s6.9 2.2 7.5 6.6',sync:'M20 11a8 8 0 0 0-14.6-3.4L3.5 10M3.5 4.5V10H9M4 13a8 8 0 0 0 14.6 3.4l1.9-2.4M20.500 19.500V14H15',box:'M12 3v11M7.500 9.800 12 14.300l4.500-4.500M4 15v5h16v-5',tabs:'M8 8V4h12v11h-4M4 9h12v11H4z',globe:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM3.300 12h17.400M12 3c5 5.400 5 12.600 0 18-5-5.400-5-12.600 0-18Z',link:'M10 14a4.500 4.500 0 0 0 6.600.4l3-3a4.500 4.500 0 0 0-6.400-6.400L12 6.200M14 10a4.500 4.500 0 0 0-6.600-.4l-3 3a4.500 4.500 0 0 0 6.400 6.400l1.200-1.200',save:'M4 5h13l3 3v11H4zM8 5v5h7V5M8 19v-5h8v5',phone:'M7 3h10v18H7zM11 18h2',live:'M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM7.500 16.500a6.300 6.300 0 0 1 0-9M16.500 7.500a6.300 6.300 0 0 1 0 9M4.500 19.500a10.600 10.600 0 0 1 0-15M19.500 4.500a10.600 10.600 0 0 1 0 15',close:'M5 5l14 14M19 5 5 19'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[n]}"/></svg>`;
+Object.assign(X.pt,{nav:['Carreira','Projetos','Competências','Contato'],sections:'Seções da página',menu:'Menu',close:'Fechar',site:'Visitar o site',code:'Ver no GitHub',modes:['Vertical','Horizontal','Um jogo por monitor'],modeL:'Modo de tela',key:'abre o painel dentro do jogo',used:'Onde usei',projs:'Projeto próprio',langs:['Português nativo','Inglês avançado'],
+ facts:{lumu:[['live','Site no ar'],['globe','Português, inglês e espanhol'],['phone','Computador e celular']],split:[['player','Perfil, skin e controle para cada jogador'],['sync','O kit se atualiza sozinho']],ops:[['box','Um único instalador'],['tabs','Alt+Tab sem derrubar o jogo'],['globe','Português, inglês e espanhol']],host:[['link','Amigos entram por link de convite'],['save','Backup e troca de mundos'],['phone','O painel também abre no celular']]}});
+Object.assign(X.en,{nav:['Career','Projects','Skills','Contact'],sections:'Page sections',menu:'Menu',close:'Close',site:'Visit the website',code:'View on GitHub',modes:['Vertical','Horizontal','One game per monitor'],modeL:'Screen mode',key:'opens the panel inside the game',used:'Where I used it',projs:'Own project',langs:['Portuguese, native','English, advanced'],
+ facts:{lumu:[['live','Live website'],['globe','Portuguese, English and Spanish'],['phone','Desktop and mobile']],split:[['player','Profile, skin and controller for each player'],['sync','The kit updates itself']],ops:[['box','A single installer'],['tabs','Alt+Tab without crashing the game'],['globe','Portuguese, English and Spanish']],host:[['link','Friends join with an invite link'],['save','World backup and switching'],['phone','The panel also works on a phone']]}});
+
+/* barra */
+const bar=t=>`<header class="top"><button class="me" data-to="0">Murilo Mattioli</button>
+ <nav class="mini" aria-label="${t.x.sections}"><i class="rail"><b></b></i><i class="train"></i>${t.x.nav.map((n,i)=>`<button data-to="${i}">${n}</button>`).join('')}</nav>
+ <div class="tools"><a href="${GH}">GitHub</a><a href="${LI}">LinkedIn</a>${langBtn(t)}<button class="theme" data-act="theme"></button><a class="btn" href="${PDF+t.file}" download>${t.x.cv}</a><button class="burger" data-act="menu" aria-haspopup="dialog"><i></i><i></i><span>${t.x.menu}</span></button></div></header>
+ <dialog class="menu" aria-label="${t.x.menu}"><button class="shut" data-act="shut" aria-label="${t.x.close}">${ic('close')}</button><nav>${t.x.nav.map((n,i)=>`<button data-to="${i}">${n}</button>`).join('')}</nav><p><a href="${GH}">GitHub</a><a href="${LI}">LinkedIn</a>${langBtn(t)}</p><a class="btn" href="${PDF+t.file}" download>${t.x.cv}</a></dialog>`;
+
+/* projetos */
+const pic=(f,w,h,alt,c='')=>`<img class="${c}" src="img/${f}.webp" width="${w}" height="${h}" alt="${alt}" loading="lazy">`;
+const shots={
+ lumu:(p,l)=>`<div class="shot"><div class="win"><span>lumutech.com.br</span>${pic('lumu-'+l,1920,1242,p.alt)}</div>${pic('lumu-m-'+l,600,924,'','hand')}</div>`,
+ split:(p,l,x)=>`<div class="modes" role="group" aria-label="${x.modeL}">${x.modes.map((m,i)=>`<button data-mode="${i}" aria-pressed="${!i}">${m}</button>`).join('')}</div><div class="desk" data-m="0" aria-hidden="true"><i class="foot"></i><i class="foot"></i><div class="pane">${pic('skin1',80,160,'')}</div><div class="pane">${pic('skin2',80,160,'')}</div></div><div class="shot">${pic('split-'+l,760,576,p.alt)}</div>`,
+ ops:(p,l)=>`<div class="shot">${pic('ops2-'+l,498,493,p.alt)}${pic('ops3-'+l,498,264,'','over')}</div>`,
+ host:p=>`<div class="shot">${pic('host',1440,900,p.alt,'wide')}${pic('host-inv',392,476,'','inv')}${pic('host-m',390,844,'','hand')}</div>`};
+const poster=(p,t)=>`<div class="ad p-${p.id}"><div class="say"><h3>${p.name}</h3><p>${p.text}</p><ul>${t.x.facts[p.id].map(f=>`<li>${ic(f[0])}${f[1]}</li>`).join('')}</ul>${p.id==='ops'?`<p class="key"><kbd>F6</kbd> ${t.x.key}</p>`:''}<p class="by">${p.by}</p><a class="see" href="${p.url}" aria-label="${p.name}: ${p.id==='lumu'?t.x.site:t.x.code}">${p.id==='lumu'?t.x.site:t.x.code}${ic('up')}</a></div>${shots[p.id](p,lang,t.x)}</div>`;
+
+/* competências: segundo mapa. col = coluna, lane = faixa no feixe (0 embaixo), dx = deslocamento, second = começa depois da anterior */
+const NET=[{k:'ds',col:0,lane:1,dx:23},{k:'react',col:1,lane:2,dx:0},{k:'next',col:2,lane:4,dx:23},{k:'ia',col:0,lane:0,dx:0,after:0},{k:'test',col:3,lane:6,dx:23},{k:'web',col:4,lane:7,dx:0},{k:'ui',col:2,lane:3,dx:0,after:2},{k:'ts',col:3,lane:5,dx:0,after:4}];
+// onde cada competência foi usada, conferido no LinkedIn, nos currículos e nos repositórios do GitHub (dez/2026). Número = posição em exp:
+// 0 BIG2be, 1 AB InBev, 2 Independente, 3 Raro Labs, 4 Ploomes, 5 CoreBiz, 6 Adekz, 7 Agily. Sem registro de onde: fica fora da lista e aparece sem link
+const ALL=[0,1,2,3,4,5,6,7];
+const WHERE={'Design Tokens':[0,1,2],'Component APIs':[0,1],'Theming':[0,1,2],'Shadow DOM':[1],'Storybook':[0,1,2],'Acessibilidade/WCAG':[0,1,2,4],
+ 'React':[0,1,2,3,4,6],'Next.js':[0,1,2,3],'TypeScript':[0,1,2,3,4],'JavaScript':ALL,'HTML':ALL,'CSS':ALL,'Web Components':[1],'Stencil.js':[1],'Zustand':[0,2],'Redux':[3,4,6],'TanStack Query':[0,2],'React Hook Form':[0,2],'Zod':[0],'Tailwind CSS':[0,2],'Styled Components':[3,4],'Motion':[0,2,4],
+ 'SSR':[0,1,2],'BFF':[0,2],'Multi-tenant':[0],'White-label':[0],'Server-Driven UI':[1],'REST APIs':[0,2,3,4,6],
+ 'Agentes de IA':[0,2],'Orquestração':[0],'Context Engineering':[2],'Claude Code':[0,2],'Google Gemini':[0],
+ 'Jest':[0,1,2,3],'Testing Library':[0,2],'Vitest':[0],'Playwright':[0,2],'GitHub Actions':[0,2],'Azure DevOps':[3],
+ 'Node.js':[2],'PostgreSQL':[2],'MySQL':[6],'Prisma':[2],'Figma':[0,2],'UI/UX Design':[0,2,6],'Prototipação':[0,1,6],'React Native':[6]};
+// fora das empresas: projetos próprios e curso, conferidos no código dos repositórios
+const proj=n=>[n,t=>t.x.own],SENAC=['SENAC Jaboticabal',t=>t.x.edu.tech.co];
+const OWN={'Tauri 2':[proj('MCHostKit')],'C#':[proj('MC SplitKit'),proj('OpenBLOPS Kit'),SENAC],'ASP.NET':[[t=>t.x.booking,t=>t.x.own+', 2019']],'IndexedDB':[proj('MDRESS')],'Web Components':[proj('MDRESS')]};
+const USE=L.pt.skills.map(s=>s[1].split(', ').map(k=>({n:WHERE[k]||[],own:OWN[k]||[]})));
+const signText=(t,g,i)=>{const u=USE[g][i],name=t.skills[g][1].split(', ')[i];return `<h4>${E(name)}</h4><p>${t.x.used}</p><ul>${u.n.map(j=>`<li><b>${E(t.exp[j].co)}</b><time>${span(t.exp[j])}</time></li>`).join('')}${u.own.map(o=>`<li><b>${o[0].call?o[0](t):o[0]}</b><time>${o[1](t)}</time></li>`).join('')}</ul>`};
+const net=t=>`<div class="net"><svg class="net-t" aria-hidden="true"></svg>${t.skills.map((s,g)=>`<div class="grp l-${NET[g].k}" data-g="${g}"><h3>${E(s[0])}</h3><ul>${s[1].split(', ').map((n,i)=>{const u=USE[g][i],c=u.n.length+u.own.length;return c?`<li class="hot" style="--r:${Math.min(16,9.5+c*1.1)}px"><button data-sk="${g},${i}" aria-pressed="false">${E(n)}</button></li>`:`<li><span>${E(n)}</span></li>`}).join('')}</ul></div>`).join('')}<div class="sign" aria-live="polite"></div></div>`;
+
+const more=t=>{const x=t.x;return `<section class="more" id="more"><p class="about">${t.about}</p><h2 id="proj">${t.h.proj}</h2><div class="ads">${x.ads.map(p=>poster(p,t)).join('')}</div></section>
+ <section class="skills" id="skills"><h2>${t.h.skills}</h2>${net(t)}
+  <div class="edu">${x.eduList.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('')}<div><h3>${t.h.lang}</h3><p>${x.langs.join('<br>')}</p></div></div></section>
+ <footer><div class="rails" aria-hidden="true">${LANES.slice(0,7).map(k=>`<i class="l-${k}"></i>`).join('')}</div><h2>${x.next}</h2><a class="big" href="mailto:${MAIL}">${MAIL}</a><div class="ends"><p>${t.loc}. ${x.open}.</p><p><a href="${LI}">LinkedIn</a><a href="${GH}">GitHub</a><a href="${PDF+t.file}" download>${x.cv}</a></p></div></footer>`};
+
+function moreInit(root,wide){
+  const $=s=>root.querySelector(s),top=$('.top'),mini=$('.mini'),menu=$('.menu'),netEl=$('.net'),sign=$('.sign'),stops=[...mini.querySelectorAll('button')]; let pts=[],xs=[];
+  const at=e=>e.getBoundingClientRect().top+scrollY-top.offsetHeight;
+  function targets(){const end=root0.scrollHeight-innerHeight;pts=[0,at($('#proj'))-44,at($('#skills')),Math.max(at($('footer')),at($('#skills'))+1)].map(v=>Math.min(v,end));pts[3]=Math.min(pts[3],end);xs=stops.map(b=>b.offsetLeft+b.offsetWidth/2);mini.style.setProperty('--a',xs[0]+'px');mini.style.setProperty('--rw',xs[3]-xs[0]+'px')}
+  function train(){
+    if(netEl.getBoundingClientRect().top<innerHeight*.78)netEl.classList.add('run');
+    const y=scrollY+2;let i=pts.findLastIndex(p=>y>=p);i=Math.max(0,i);const f=i>2?0:Math.min(1,Math.max(0,(y-pts[i])/(pts[i+1]-pts[i]||1))),p=xs[i]+(i>2?0:(xs[i+1]-xs[i])*f);
+    mini.style.setProperty('--at',p+'px');mini.style.setProperty('--p',(p-xs[0])/(xs[3]-xs[0]||1));stops.forEach((b,n)=>n===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  }
+  function show(b){if(!b)return;const [g,i]=b.dataset.sk.split(',').map(Number);root.querySelectorAll('[data-sk]').forEach(q=>q.setAttribute('aria-pressed',q===b));sign.className=`sign l-${NET[g].k}${USE[g][i].n.length>6?' long':''}`;sign.innerHTML=signText(T(),g,i);if(wide.matches)netEl.append(sign);else b.parentNode.append(sign)}
+  function drawNet(){
+    const svg=$('.net-t'),G=[...netEl.querySelectorAll('.grp')];if(!wide.matches){svg.innerHTML='';G.forEach(g=>g.removeAttribute('style'));netEl.style.height='';return}
+    const W=netEl.clientWidth,cw=W/5,row=42,H0=8*23+46,x0=-(innerWidth-W)/2-20,len=g=>g.querySelectorAll('li').length;let bottom=0;
+    svg.setAttribute('width',W);const box=NET.map((n,g)=>{const start=n.after===undefined?0:len(G[n.after])*row+row+26,x=16+n.col*cw+n.dx,y=H0+start,end=y+row+len(G[g])*row-row/2;G[g].style.cssText=`left:${x}px;top:${y}px`;bottom=Math.max(bottom,end);return {x,y,end}});
+    svg.innerHTML=NET.map((n,g)=>{const b=box[g],yb=10+(7-n.lane)*23,r=44+n.dx;return `<path class="t l-${n.k}" pathLength="1" style="--d:${n.lane*60}ms" d="M${x0} ${yb}H${b.x-r}A${r} ${r} 0 0 1 ${b.x} ${yb+r}V${b.end+(G[g].querySelector("li:last-child").className?0:8)}"/>`}).join('');
+    const sy=box[5].end+48;sign.style.top=sy+'px';netEl.style.height=Math.max(bottom+20,sy+450)+'px';svg.setAttribute('height',bottom+20);
+  }
+  function size(){drawNet();const cur=root.querySelector('[data-sk][aria-pressed=true]')||root.querySelector('[data-sk="1,0"]');show(cur);targets();train()}
+  netEl.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'&&wide.matches)show(e.target.closest('[data-sk]'))});netEl.addEventListener('focusin',e=>{if(wide.matches)show(e.target.closest('[data-sk]'))});
+  const go=n=>{targets();scrollTo({top:n===3?root0.scrollHeight:pts[n],behavior:calm.matches?'auto':'smooth'})};
+  const click=e=>{
+    if(e.target===menu)return menu.close();const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.act==='menu')menu.showModal();if(b.dataset.act==='shut')menu.close();
+    if(b.dataset.to){if(menu.open)menu.close();go(+b.dataset.to)}
+    if(b.dataset.sk)show(b);
+    if(b.dataset.mode){root.querySelector('.desk').dataset.m=b.dataset.mode;root.querySelectorAll('[data-mode]').forEach(q=>q.setAttribute('aria-pressed',q===b))}};
+  root.addEventListener('click',click);addEventListener('scroll',train,{passive:true});wide.addEventListener('change',()=>menu.open&&menu.close());
+  const ro=new ResizeObserver(()=>{targets();train()});ro.observe(root);
+  return {size,stop(){removeEventListener('scroll',train);ro.disconnect()}};
+}
+
+/* Linha: a carreira como mapa de metrô. Linhas são competências, estações são empresas. */
+const LANES=['ui','react','ds','ts','next','test','web','edu'], WORK=LANES.slice(0,7);
+// i = índice em exp; x = posição; y = centro do feixe; w = largura do texto; s = linhas que param ali
+const ST=[
+ {i:0,x:1530,y:225,w:740,s:'ui react ds ts next test web'},{i:2,x:2710,y:660,w:500,s:'ui react ts next test web'},{i:1,x:3650,y:225,w:740,s:'react ds ts next test web'},
+ {i:3,x:4870,y:660,w:490,s:'react ts next test web'},{i:4,x:5820,y:290,w:480,s:'react ds ts web'},{i:5,x:6660,y:640,w:380,s:'web'},{i:6,x:7410,y:310,w:500,s:'ui react web edu'},{i:7,x:8400,y:640,w:420,s:'web edu'},{e:'uni',x:9330,y:310,w:600,s:'edu'},{e:'start',x:10440,s:'web edu'}];
+const JOBS=ST.slice(0,9), EDU0=6, FX=11180;
+// fim da linha: técnico à noite em cima, ensino médio à tarde embaixo
+const ENDS=[{e:'tech',y:150,s:'web edu'},{e:'school',y:598,s:'edu'}];
+const WORLD=11680, GAP=23, HERO={x:150,y:700};
+const END=Object.fromEntries(LANES.map(k=>[k,ST.findLastIndex(s=>s.s.split(' ').includes(k))]));
+const off=k=>(LANES.indexOf(k)-3)*GAP;
+// faixas que passam pela estação n, mesmo sem parar nela
+const passing=n=>LANES.filter(k=>k==='edu'?n>=EDU0:k==='web'||END[k]>=n).map(off);
+let only='';
+const lanePath=k=>k==='edu'?beam(k,[...JOBS.slice(EDU0),{x:10300,y:ENDS[0].y},{x:FX}])+beam(k,[JOBS.at(-1),{x:10450,y:ENDS[1].y},{x:FX}])
+  :k==='web'?beam(k,[{x:-400,y:HERO.y},...JOBS,{x:10300,y:ENDS[0].y},{x:FX}]):beam(k,[{x:-400,y:HERO.y},...ST.slice(0,END[k]+1)]);
+function beam(k,pts){
+  const d=off(k), K=Math.tan(Math.PI/8), R=120;
+  let p=`M${pts[0].x} ${pts[0].y+d}`;
+  for(let i=1;i<pts.length;i++){
+    if(pts[i].y===undefined)return p+`H${pts[i].x}`;
+    const y1=pts[i-1].y,y2=pts[i].y,dy=Math.abs(y2-y1),sg=Math.sign(y2-y1),xa=pts[i].x-70-dy-sg*d*K,ya=y1+d,yb=y2+d,xb=xa+dy;
+    const r1=R-sg*d,r2=R+sg*d,t1=r1*K,t2=r2*K,q=Math.SQRT1_2;
+    p+=`L${xa-t1} ${ya}A${r1} ${r1} 0 0 ${sg>0?1:0} ${xa+t1*q} ${ya+sg*t1*q}L${xb-t2*q} ${yb-sg*t2*q}A${r2} ${r2} 0 0 ${sg>0?0:1} ${xb+t2} ${yb}`;
+  }
+  return p+`L${pts.at(-1).x} ${pts.at(-1).y+d}`;
+}
+function capsule(x,y,list,cls,a=''){
+  const r=list.length>1?19:12.5,o=list.map(off),t=Math.min(...o),b=Math.max(...o);
+  return `<g class="cap ${cls}" ${a}><rect x="${x-r}" y="${y+t-r}" width="${2*r}" height="${b-t+2*r}" rx="${r}"/>${list.map(k=>`<circle cx="${x}" cy="${y+off(k)}" r="${r>13?6:4.5}" class="l-${k}"/>`).join('')}</g>`;
+}
+const nameOf=(t,s)=>s.e?t.x.edu[s.e].go:t.exp[s.i].co;
+const stText=(t,s)=>{if(s.e){const j=t.x.edu[s.e];return `<h3>${j.ic?icon(j.ic):''}${j.co}</h3>${j.role?`<div class="when">${roles({roles:[j.role]})}</div>`:''}<p>${j.sum}</p>`}const j=t.exp[s.i];return `<h3>${E(j.co)}</h3><div class="when">${roles(j)}</div><p>${E(j.sum)}</p>${ul(j)}`};
+function line(){
+  const t=T(),x=t.x;
+  return `<div class="v-line" data-only="${only}">${bar(t)}<div class="trip"><div class="view">
+   <div class="world"><svg class="tracks" width="${WORLD}" height="900" viewBox="0 0 ${WORLD} 900" aria-hidden="true">${LANES.map(k=>`<path class="t l-${k}" data-k="${k}" d="${lanePath(k)}"/>`).join('')}
+     ${capsule(HERO.x,HERO.y,WORK,'open')}${ENDS.map(s=>capsule(FX,s.y,s.s.split(' '),'',`data-s="${s.s}"`)).join('')}${JOBS.map(s=>capsule(s.x,s.y,s.s.split(' '),'',`data-s="${s.s}"`)).join('')}</svg>
+    <header class="hero"><h1>Murilo<br>Mattioli</h1><p><b>${t.role}.</b> ${t.lead}</p></header>
+    <a class="next" href="mailto:${MAIL}">${x.next}</a>
+    ${JOBS.map((s,n)=>`<article data-n="${n}" data-s="${s.s}" class="${s.y<450?'below':'above'}" style="--x:${s.x}px;--w:${s.w}px;--y:${s.y+(s.y<450?Math.max(...passing(n)):Math.min(...passing(n)))}px">${stText(t,s)}</article>`).join('')}<article class="start" data-s="web edu">${stText(t,ST.at(-1))}</article>${ENDS.map(s=>`<article class="end" data-s="${s.s}" style="--y:${s.y+Math.max(...s.s.split(' ').map(off))-(s.s==='edu'?0:GAP/2)}px">${stText(t,s)}</article>`).join('')}</div>
+   <svg class="vtracks" aria-hidden="true"></svg>
+   <div class="legend"><div role="group" aria-label="${x.lines}">${LANES.map(k=>`<button data-line="${k}" aria-pressed="${only===k}"><i class="l-${k}"></i>${x.ln[k]}</button>`).join('')}</div><button class="go" data-act="go"></button></div>
+  </div></div>
+  ${more(t)}</div>`;
+}
+function lineInit(){
+  const root=document.querySelector('.v-line'),trip=root.querySelector('.trip'),world=root.querySelector('.world'),view=root.querySelector('.view'),go=root.querySelector('.go'),vt=root.querySelector('.vtracks');
+  const wide=matchMedia('(min-width:1261px) and (min-height:600px)'); const plus=moreInit(root,wide); let s=1,max=0,cur=0,raf=0,nextN=0,last=0;
+  const stopX=n=>Math.min(max,Math.max(0,ST[n].x*s-(n===ST.length-1?Math.min(innerWidth*.12,24+Math.max(0,innerWidth-1240*s)):innerWidth*.12)));
+  function label(){const t=T(),y=scrollY-trip.offsetTop;nextN=ST.findIndex((_,n)=>stopX(n)>y+8);go.textContent=`${t.x.go} ${nextN<0?t.h.proj:nameOf(t,ST[nextN])}`}
+  function draw(now=performance.now()){raf=0;const dt=Math.min(100,Math.max(0,now-last));last=now;const want=Math.min(max,Math.max(0,scrollY-trip.offsetTop));cur=calm.matches?want:cur+(want-cur)*(1-Math.exp(-dt/65));if(Math.abs(want-cur)<.4)cur=want;world.style.transform=`translate3d(${-cur}px,0,0) scale(${s})`;label();if(cur!==want)raf=requestAnimationFrame(draw)}
+  const onScroll=()=>{if(!wide.matches)return;label();if(!raf){last=performance.now()-16;raf=requestAnimationFrame(draw)}};
+  function vertical(){
+    const box=view.getBoundingClientRect(),g=9,x0=16,arts=[...world.querySelectorAll('article')],Y=arts.map(a=>a.querySelector('h3').getBoundingClientRect().top-box.top+20),nx=world.querySelector('.next').getBoundingClientRect(),top=nx.top-box.top+nx.height/2,VS=[...JOBS,ST.at(-1),...ENDS],e=Y.length-1;
+    vt.setAttribute('width',100);vt.setAttribute('height',view.offsetHeight);
+    const cap=(y,l,c='',a='')=>{const xs=l.map(k=>x0+LANES.indexOf(k)*g),a0=Math.min(...xs),b=Math.max(...xs);return `<g class="cap ${c}" ${a}><rect x="${a0-9}" y="${y-9}" width="${b-a0+18}" height="18" rx="9"/>${l.map(k=>`<circle cx="${x0+LANES.indexOf(k)*g}" cy="${y}" r="3" class="l-${k}"/>`).join('')}</g>`};
+    vt.innerHTML=LANES.map((k,i)=>`<path class="t l-${k}" data-k="${k}" d="M${x0+i*g} ${k==='edu'?Y[EDU0]:top}V${k==='edu'?Y[e]:k==='web'?Y[e-1]:Y[END[k]]}"/>`).join('')+cap(top,WORK,'open')+VS.map((q,n)=>q.e==='start'?'':cap(Y[n],q.s.split(' '),'',`data-s="${q.s}"`)).join('');
+  }
+  function size(){
+    if(wide.matches){s=Math.min(1.3,Math.max(.7,innerHeight/900));root.style.setProperty('--fs',Math.min(21.5,Math.max(19,15/s))+'px');max=Math.max(0,WORLD*s-innerWidth);trip.style.height=max+innerHeight+'px';cur=Math.min(max,Math.max(0,scrollY-trip.offsetTop));draw()}
+    else{trip.style.height='';world.style.transform='';plus.size();vertical()}
+    filter();plus.size();
+  }
+  function filter(){root.dataset.only=only;root.querySelectorAll('[data-k]').forEach(p=>p.classList.toggle('dim',!!only&&p.dataset.k!==only));root.querySelectorAll('[data-s]').forEach(p=>p.classList.toggle('dim',!!only&&!p.dataset.s.split(' ').includes(only)));root.querySelectorAll('[data-line]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.line===only))}
+  const click=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.act==='theme')setTheme(root0.dataset.theme==='dark'?'light':'dark',true);if(b.dataset.act==='lang'){lang=b.lang;mount()}if(b.dataset.line){only=only===b.dataset.line?'':b.dataset.line;filter()}
+    if(b.dataset.act==='go'){label();const y=nextN<0?root.querySelector('.more').offsetTop-60:trip.offsetTop+stopX(nextN);scrollTo({top:y,behavior:calm.matches?'auto':'smooth'})}};
+  root.addEventListener('click',click);addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',size);document.fonts.ready.then(()=>root.isConnected&&size());size();setTheme(root0.dataset.theme);
+  cleanup=()=>{removeEventListener('scroll',onScroll);removeEventListener('resize',size);cancelAnimationFrame(raf);plus.stop()};
+}
+
+const root0=document.documentElement;
+function setTheme(v,save){root0.dataset.theme=v;if(save)try{localStorage.setItem('theme',v)}catch{}
+  const b=document.querySelector('.theme'),t=T().x;b.innerHTML=icon(v==='dark'?'sun':'moon');b.setAttribute('aria-label',v==='dark'?t.toLight:t.toDark);b.title=b.getAttribute('aria-label')}
+function mount(){const y=scrollY;cleanup();const t=T();root0.lang=t.html;document.title=`Murilo Mattioli, ${t.role}`;document.getElementById('stage').innerHTML=line();lineInit();if(y){scrollTo({top:y,behavior:'instant'});dispatchEvent(new Event('resize'))}}
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',e=>{let s;try{s=localStorage.getItem('theme')}catch{}if(!s)setTheme(e.matches?'dark':'light')});
+mount();
+</script></body></html>
