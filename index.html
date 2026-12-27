@@ -341,7 +341,7 @@ let lang=(()=>{const ok=v=>v==='pt'||v==='en'?v:'';let s;try{s=localStorage.getI
 function setLang(v){lang=v;try{localStorage.setItem('lang',v)}catch{}const u=new URL(location.href);if(u.searchParams.has('l')){u.searchParams.delete('l');History.prototype.replaceState.call(history,history.state,'',u)}}
 const E = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 // contatos públicos (os mesmos do Linktree)
-const TEL='5516997053869', CAL='https://cal.com/murilo-mattioli-ukfbov/30min';
+const TEL='5516997053869', CAL='https://cal.com/murilomattioli/30min';
 const MAIL='mattioli.murilo@gmail.com', GH='https://github.com/murilomattioli', LI='https://www.linkedin.com/in/mrlmttl/', PDF='';
 const X={pt:{other:'English',ol:'en',next:'Próxima parada: seu projeto',open:'Disponível para vagas, freelas e consultoria',go:'Seguir para',lines:'Linhas',now:'2026',start:'Ponto de partida',
   map:'Mapa da carreira',mail:'Enviar e-mail',cv:'Baixar currículo',ln:{ui:'UI/UX',react:'React e Next.js',ds:'Design Systems',ts:'TypeScript',web:'Web'},
