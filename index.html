@@ -362,7 +362,7 @@ const proj=n=>[n,t=>t.x.own],SENAC=['SENAC Jaboticabal',t=>t.x.edu.tech.co];
 const OWN={'Tauri 2':[proj('MCHostKit')],'C#':[proj('MC SplitKit'),proj('OpenBLOPS Kit'),SENAC],'ASP.NET':[[t=>t.x.booking,t=>t.x.own+', 2019']],'IndexedDB':[proj('MDRESS')],'Web Components':[proj('MDRESS')],'UI/UX Design':[SENAC],'Prototipação':[SENAC],'Adobe XD':[SENAC],'Adobe Photoshop':[SENAC]};
 // painel na mesma ordem do mapa: do começo mais recente ao mais antigo
 const MES='Jan Fev Mar Abr Mai Jun Jul Ago Set Out Nov Dez'.split(' '),since=j=>{const [m,y]=L.pt.exp[j].roles.at(-1)[1].split(' ');return y*12+MES.indexOf(m)};
-const USE=L.pt.skills.map(s=>s[1].split(', ').map(k=>({n:[...WHERE[k]||[]],own:OWN[k]||[]})));
+const USE=L.pt.skills.map(s=>s[1].split(', ').map(k=>({n:[...WHERE[k]||[]].sort((a,b)=>since(b)-since(a)),own:OWN[k]||[]})));
 const signText=(t,g,i)=>{const u=USE[g][i],name=t.skills[g][1].split(', ')[i];return `<h4>${E(name)}</h4><p>${t.x.used}</p><ul>${u.n.map(j=>`<li><b>${E(t.exp[j].co)}</b><time>${span(t.exp[j])}</time></li>`).join('')}${u.own.map(o=>`<li><b>${o[0].call?o[0](t):o[0]}</b><time>${o[1](t)}</time></li>`).join('')}</ul>`};
 const net=t=>`<div class="net"><svg class="net-t" aria-hidden="true"></svg>${t.skills.map((s,g)=>`<div class="grp l-${NET[g].k}" data-g="${g}"><h3>${E(s[0])}</h3><ul>${s[1].split(', ').map((n,i)=>{const u=USE[g][i],c=u.n.length+u.own.length;return c?`<li class="hot" style="--n:${i};--r:${Math.min(16,9.5+c*1.1)}px"><button data-sk="${g},${i}" aria-pressed="false">${E(n)}</button></li>`:`<li style="--n:${i}"><span>${E(n)}</span></li>`}).join('')}</ul></div>`).join('')}<div class="sign" aria-live="polite"></div></div>`;
 
