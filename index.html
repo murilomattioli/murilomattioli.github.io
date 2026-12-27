@@ -618,16 +618,20 @@ function lineInit(){
   const train=root.querySelector('.next');let away=false;
   const enter=()=>train.animate({translate:[`${-train.offsetLeft-train.offsetWidth-200}px 0`,'0 0']},{duration:950,easing:'cubic-bezier(.12,.7,.2,1)',fill:'backwards'}).finished;
   const board=()=>{train.classList.remove('run','closed');away=false};
-  function leave(){
-    if(away||calm.matches)return;away=true;train.classList.add('closed','run');
+  function leave(then){
+    if(away)return then();away=true;train.classList.add('closed','run');
     const x0=train.offsetLeft+train.offsetWidth/2,w=train.offsetWidth*.32,run=RUNS[2],y0=railAt(run,x0)[0],D=(wide.matches?innerWidth/s:innerWidth)-x0+train.offsetWidth,N=60,K=[];
     for(let i=0;i<=N;i++){const x=D*(i/N)**2.3;if(!wide.matches){K.push({translate:`${x}px 0`});continue}
       const a=railAt(run,x0+x-w)[0],b=railAt(run,x0+x+w)[0];K.push({translate:`${x}px ${(a+b)/2-y0}px`,rotate:`${Math.atan2(b-a,2*w)}rad`})}
-    train.animate(K,{duration:1700,delay:260,fill:'forwards'}).finished.then(a=>{setTimeout(()=>{if(!train.isConnected)return;a.cancel();enter().then(board)},500)});
+    train.animate(K,{duration:1200,delay:200,fill:'forwards'}).finished.then(a=>{then();
+      // volta quando a pessoa estiver de novo na página
+      const back=()=>{if(document.hidden)return document.addEventListener('visibilitychange',back,{once:true});if(!train.isConnected)return;a.cancel();enter().then(board)};setTimeout(back,700)});
   }
-  // o trem abre a escolha do canal e só parte quando a pessoa escolhe um
+  // o trem abre a escolha do canal; escolhido, a janela fecha, o trem parte e só então o link abre
+  // se o navegador barrar a aba nova depois da espera, abre na mesma aba
+  const visit=a=>{if(a.target!=='_blank')return void(location.href=a.href);const w=window.open(a.href,'_blank');if(w)w.opener=null;else location.href=a.href};
   const pick=root.querySelector('.pick');train.addEventListener('click',()=>pick.showModal());
-  pick.addEventListener('click',e=>{if(e.target===pick||e.target.closest('.shut'))return pick.close();if(e.target.closest('.ways a')){pick.close();leave()}});
+  pick.addEventListener('click',e=>{if(e.target===pick||e.target.closest('.shut'))return pick.close();const a=e.target.closest('.ways a');if(!a)return;pick.close();if(calm.matches||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();leave(()=>visit(a))});
   if(!arrived&&!calm.matches){train.classList.add('closed');enter().then(board)}arrived=true;
   root.addEventListener('click',click);addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',size);addEventListener('keydown',keys);trip.addEventListener('wheel',wheel,{passive:false});document.fonts.ready.then(()=>root.isConnected&&size());size();setTheme(root0.dataset.theme);
   cleanup=()=>{glide.stop();removeEventListener('scroll',onScroll);removeEventListener('resize',size);removeEventListener('keydown',keys);cancelAnimationFrame(raf);cancelAnimationFrame(vraf);plus.stop()};
