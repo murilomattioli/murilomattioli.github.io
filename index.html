@@ -332,11 +332,11 @@ body{background:var(--bg)}
 .v-line .count i::before{content:"";display:block;width:18px;height:18px;margin:4px;border-radius:50%;background:var(--ink);transition:transform 160ms ease-out}
 .v-line .count[aria-checked=true] i{background:var(--acc)}.v-line .count[aria-checked=true] i::before{transform:translateX(24px)}
 
-/* verbo e objeto que giram na vertical; quem pede menos movimento lê a frase completa */
+/* frases que giram na vertical; quem pede menos movimento lê a frase completa */
 .v-line .hero .does{position:absolute;width:1px;height:1px;margin:0!important;overflow:hidden;clip-path:inset(50%)}
 .v-line .spin{display:block;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:27px;line-height:1.35;text-align:left;white-space:nowrap;cursor:pointer;border-radius:6px}
-.v-line .slot{position:relative;display:inline-block;vertical-align:top;clip-path:inset(0 -100vw)}
-.v-line .slot>span{display:inline-block}.v-line .slot>.out{position:absolute;left:0;top:0}
+.v-line .spin{position:relative;clip-path:inset(0 -100vw)}
+.v-line .spin>span{display:block}.v-line .spin>.out{position:absolute;left:0;top:0}
 @media not all and (min-width:1261px) and (min-height:600px){.v-line .spin{font-size:20px;min-height:32px}}
 @media(prefers-reduced-motion:reduce){.v-line .spin{display:none}.v-line .hero .does{position:static;width:auto;height:auto;clip-path:none}}
 @media (min-width:1261px) and (min-height:600px){@media(prefers-reduced-motion:reduce){.v-line .hero p{margin-top:10px!important}.v-line .hero .does{margin-top:2px!important;font-size:21px;line-height:1.22}}}
@@ -512,26 +512,23 @@ function moreInit(root,wide){
   return {size,stop(){removeEventListener('scroll',train);stopDemo();io.disconnect();ro.disconnect()}};
 }
 
-/* o que eu faço: verbo e objeto giram na vertical, um de cada vez, sempre formando um par que faz sentido */
-Object.assign(X.pt,{i:'Eu',does:'Crio, melhoro e escalo Design Systems, sites, aplicativos, sistemas web, lojas virtuais e agentes de IA.',spinOff:'Pausar a troca de palavras',
- spin:[['crio','Design Systems'],['escalo','Design Systems'],['escalo','lojas virtuais'],['melhoro','lojas virtuais'],['melhoro','sites'],['crio','sites'],['crio','aplicativos'],['modernizo','aplicativos'],['modernizo','sistemas web'],['crio','sistemas web'],['crio','agentes de IA']]});
-Object.assign(X.en,{i:'I',does:'I build, improve and scale Design Systems, websites, apps, web systems, online stores and AI agents.',spinOff:'Pause the changing words',
- spin:[['build','Design Systems'],['scale','Design Systems'],['scale','online stores'],['improve','online stores'],['improve','websites'],['build','websites'],['build','apps'],['modernize','apps'],['modernize','web systems'],['build','web systems'],['build','AI agents']]});
-const spin=x=>`<p class="does">${x.does}</p><button class="spin" type="button" aria-pressed="false" aria-label="${x.spinOff}" title="${x.spinOff}"><span>${x.i}</span> <span class="slot"><span>${x.spin[0][0]}</span></span> <span class="slot"><span>${x.spin[0][1]}.</span></span></button>`;
+/* o que eu faço: frases inteiras giram na vertical, para cada uma soar natural lida em voz alta */
+Object.assign(X.pt,{does:'Crio, melhoro e escalo Design Systems, sites, aplicativos, sistemas web, lojas virtuais e agentes de IA.',spinOff:'Pausar a troca de frases',
+ spin:['Crio Design Systems do zero.','Escalo lojas para várias marcas.','Melhoro apps que já existem.','Crio sites sob medida.','Modernizo sistemas antigos.','Automatizo tarefas com IA.']});
+Object.assign(X.en,{does:'I build, improve and scale Design Systems, websites, apps, web systems, online stores and AI agents.',spinOff:'Pause the changing phrases',
+ spin:['I build Design Systems.','I scale stores across brands.','I improve apps already in use.','I create custom websites.','I modernize legacy systems.','I automate work with AI.']});
+const spin=x=>`<p class="does">${x.does}</p><button class="spin" type="button" aria-pressed="false" aria-label="${x.spinOff}" title="${x.spinOff}"><span>${x.spin[0]}</span></button>`;
 function spinInit(){
-  const el=document.querySelector('.spin'),list=T().x.spin,[verb,thing]=el.querySelectorAll('.slot');let n=0,seen=true,over=false,held=false;
-  const ease='cubic-bezier(.3,.7,.2,1)',ms=520;
-  function swap(slot,word){
-    const old=slot.lastElementChild;if(old.textContent===word)return;
-    const x0=thing.getBoundingClientRect().left,now=document.createElement('span');now.textContent=word;
-    [...slot.children].forEach(c=>c!==old&&c.remove());old.className='out';slot.append(now);
+  const el=document.querySelector('.spin'),list=T().x.spin;let n=0,seen=true,over=false,held=false;
+  const ease='cubic-bezier(.3,.7,.2,1)',ms=560;
+  function swap(text){
+    const old=el.lastElementChild,now=document.createElement('span');now.textContent=text;
+    [...el.children].forEach(c=>c!==old&&c.remove());old.className='out';el.append(now);
     old.animate([{transform:'none',opacity:1},{transform:'translateY(-105%)',opacity:0}],{duration:ms*.8,easing:ease,fill:'forwards'}).onfinish=()=>old.remove();
     now.animate([{transform:'translateY(105%)',opacity:0},{transform:'none',opacity:1}],{duration:ms,easing:ease});
-    // o verbo mudou de largura: o objeto desliza até o novo lugar em vez de pular
-    const d=x0-thing.getBoundingClientRect().left;if(slot===verb&&d)thing.animate([{transform:`translateX(${d}px)`},{transform:'none'}],{duration:ms,easing:ease});
   }
   const eye=new IntersectionObserver(e=>seen=e.at(-1).isIntersecting);eye.observe(el);
-  const clock=setInterval(()=>{if(!el.isConnected){clearInterval(clock);eye.disconnect();return}if(!seen||over||held||document.hidden||calm.matches)return;const [a,b]=list[n=(n+1)%list.length];swap(verb,a);swap(thing,b+'.')},2200);
+  const clock=setInterval(()=>{if(!el.isConnected){clearInterval(clock);eye.disconnect();return}if(!seen||over||held||document.hidden||calm.matches)return;swap(list[n=(n+1)%list.length])},3000);
   el.onpointerenter=e=>over=e.pointerType==='mouse';el.onpointerleave=()=>over=false;
   el.onclick=()=>{held=!held;el.setAttribute('aria-pressed',held)};
 }
