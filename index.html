@@ -343,11 +343,11 @@ body{background:var(--bg)}
 
 /* cabeçalho: símbolo M sempre; o nome aparece depois do título da home */
 .v-line .top .me{display:flex;align-items:center;gap:10px;justify-self:start}
-.v-line .me svg{flex:none;width:34px;height:34px;border-radius:8px;fill:none;stroke-width:9}
+.v-line .me svg{flex:none;width:34px;height:34px;margin-left:8px;fill:none;stroke-width:9}
 .v-line .me path:nth-child(1){stroke:#d98468}.v-line .me path:nth-child(2){stroke:#7fb5aa}.v-line .me path:nth-child(3){stroke:var(--ink)}
 .v-line .me span{opacity:0;transform:translateX(-8px)}.v-line .me.named span{opacity:1;transform:none}
 @media screen and (prefers-reduced-motion:no-preference){.v-line .me span{transition:opacity 220ms,transform 320ms cubic-bezier(.22,1,.36,1)}}
-@media(max-width:374px){.v-line .top{gap:8px}.v-line .top .me{gap:7px;font-size:17px}.v-line .me svg{width:28px;height:28px;border-radius:7px}}
+@media(max-width:374px){.v-line .top{gap:8px}.v-line .top .me{gap:7px;font-size:16px}.v-line .me svg{width:28px;height:28px;margin-left:6px}}
 
 /* palavra ligada a uma linha: um trecho do trilho por baixo; escolhida, fica preenchida como na legenda */
 .v-line .kw{display:inline;margin:0;padding:0 .05em;margin-inline:-.05em;border:0;border-radius:.22em;font:inherit;letter-spacing:inherit;color:inherit;text-align:inherit;cursor:pointer;user-select:text;background:linear-gradient(var(--c),var(--c)) 50% 100%/calc(100% - .1em) .14em no-repeat}
